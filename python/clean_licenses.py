@@ -4,7 +4,7 @@ from datetime import date
 
 
 def normalize_status(raw: str) -> str:
-    """Return the status in a single consistent form, e.g. ' active ' -> 'ACTIVE'."""
+    """Return the status trimmed and uppercased, e.g. ' active ' -> 'ACTIVE'."""
     return (raw or "").strip().upper()
 
 
