@@ -6,5 +6,6 @@ CREATE TABLE stg.licenses (
     county         VARCHAR(50)  NULL,
     status         VARCHAR(20)  NOT NULL,
     issued_date    DATE         NOT NULL,
-    expires_date   DATE         NOT NULL
+    expires_date   DATE         NOT NULL,
+    loaded_at      DATETIME2    NOT NULL DEFAULT SYSUTCDATETIME()
 );
