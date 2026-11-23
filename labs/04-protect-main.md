@@ -9,14 +9,14 @@ From today you work in **your own copy**, so you are the admin and can change se
 > Do **not** use **Use this template** for these labs. GitHub templates copy files but not the original commit history, and their copied branches have unrelated histories. Lab 6 needs the twelve original practice commits.
 
 1. On GitHub, click **+** > **New repository**.
-2. Owner: **your own account**. Name: `ccc-data-team-lab`. Visibility: **Public** (sample data only).
+2. Owner: **your own account**. Name: `<your-handle>-my-data-lab` (for example, `jpeterson0207-my-data-lab`). Visibility: **Public** (sample data only).
    > Rules on *private* repos need a paid GitHub plan. Public keeps the labs working on a free account.
 3. Leave **Add a README file**, **Add .gitignore**, and **Choose a license** unset. The repository must be empty.
 4. **Create repository**.
 
 ## 2. Copy the three lab branches with their history
 
-Clone the shared repo into a **new** folder, separate from your Day 1 clone. Replace `<your-handle>` with your actual handle.
+Clone the shared repo into a **new** folder, separate from your Day 1 clone. Replace both occurrences of `<your-handle>` in the personal repo URL with your actual handle. The local folder stays `my-lab` so the remaining lab commands still work; it does not need to match the GitHub repo name.
 
 ```bash
 cd ~/github-workshop
@@ -25,7 +25,7 @@ cd my-lab
 git branch --no-track practice/merge-conflict origin/practice/merge-conflict
 git branch --no-track bisect-practice origin/bisect-practice
 git remote rename origin workshop
-git remote add origin https://github.com/<your-handle>/ccc-data-team-lab.git
+git remote add origin https://github.com/<your-handle>/<your-handle>-my-data-lab.git
 git push -u origin main practice/merge-conflict bisect-practice
 git remote remove workshop
 git branch -a
