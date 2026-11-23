@@ -77,7 +77,7 @@ python -m unittest discover -s python/tests -v
 Add this line near the top of `README.md` on a new branch and open a PR:
 
 ```markdown
-![Data checks](https://github.com/<your-handle>/<your-handle>-my-data-lab/actions/workflows/checks.yml/badge.svg)
+![Data checks](https://github.com/ccc-workshop/<your-handle>-my-data-lab/actions/workflows/checks.yml/badge.svg)
 ```
 
 ## Done when

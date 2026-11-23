@@ -2,21 +2,22 @@
 
 **Goal:** make your own copy of the lab repo, then set rules so nobody (including you) can push straight to `main` or merge broken work.
 
-From today you work in **your own copy**, so you are the admin and can change settings.
+From today you work in **your own copy in the `ccc-workshop` organization**. Each learner must have **Admin** access to their own repository so they can change settings.
 
 ## 1. Create an empty repository for your copy
 
 > Do **not** use **Use this template** for these labs. GitHub templates copy files but not the original commit history, and their copied branches have unrelated histories. Lab 6 needs the twelve original practice commits.
 
 1. On GitHub, click **+** > **New repository**.
-2. Owner: **your own account**. Name: `<your-handle>-my-data-lab` (for example, `jpeterson0207-my-data-lab`). Visibility: **Public** (sample data only).
+2. Owner: **`ccc-workshop`**. Name: `<your-handle>-my-data-lab` (for example, `jpeterson0207-my-data-lab`). Visibility: **Public** (sample data only).
    > Rules on *private* repos need a paid GitHub plan. Public keeps the labs working on a free account.
 3. Leave **Add a README file**, **Add .gitignore**, and **Choose a license** unset. The repository must be empty.
 4. **Create repository**.
+5. Ask the instructor to confirm you have **Admin** access to this repository. If you cannot create repositories in the organization, ask the instructor to create the empty repository and grant you Admin access.
 
 ## 2. Copy the three lab branches with their history
 
-Clone the shared repo into a **new** folder, separate from your Day 1 clone. Replace both occurrences of `<your-handle>` in the personal repo URL with your actual handle. The local folder stays `my-lab` so the remaining lab commands still work; it does not need to match the GitHub repo name.
+Clone the shared repo into a **new** folder, separate from your Day 1 clone. Replace `<your-handle>` in the destination repo URL with your actual handle; the owner stays `ccc-workshop`. The local folder stays `my-lab` so the remaining lab commands still work; it does not need to match the GitHub repo name.
 
 ```bash
 cd ~/github-workshop
@@ -25,14 +26,14 @@ cd my-lab
 git branch --no-track practice/merge-conflict origin/practice/merge-conflict
 git branch --no-track bisect-practice origin/bisect-practice
 git remote rename origin workshop
-git remote add origin https://github.com/<your-handle>/<your-handle>-my-data-lab.git
+git remote add origin https://github.com/ccc-workshop/<your-handle>-my-data-lab.git
 git push -u origin main practice/merge-conflict bisect-practice
 git remote remove workshop
 git branch -a
 git rev-list --count main..bisect-practice
 ```
 
-You should see `remotes/origin/bisect-practice` and `remotes/origin/practice/merge-conflict`, and the commit count should be **12**. Your `origin` now points to your personal repo; the shared repo is unchanged.
+You should see `remotes/origin/bisect-practice` and `remotes/origin/practice/merge-conflict`, and the commit count should be **12**. Your `origin` now points to your learner-specific repo in `ccc-workshop`; the shared repo is unchanged.
 
 ## 3. Run the checks once
 

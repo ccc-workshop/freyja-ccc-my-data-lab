@@ -30,7 +30,8 @@ The prepared branches are `main`, `practice/merge-conflict` (Lab 3), and
 Keep the practice branches unchanged in the shared repository.
 
 For Day 2, follow [Lab 4](labs/04-protect-main.md) to copy these branches into an
-empty personal repository with their history. Do not use **Use this template**:
+empty learner-specific repository in `ccc-workshop` with their history. Each
+learner needs Admin access to their repository. Do not use **Use this template**:
 it discards the history required by Lab 6.
 
 ## Run the checks yourself
