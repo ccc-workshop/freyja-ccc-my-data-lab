@@ -23,6 +23,16 @@ Everything in here is fictional sample data. No real license, business or person
 4. Open a **pull request**, ask a teammate to review, and wait for the checks to pass.
 5. **Merge**, then delete the branch.
 
+## Lab branches and Day 2 copies
+
+The prepared branches are `main`, `practice/merge-conflict` (Lab 3), and
+`bisect-practice` (Lab 6, twelve commits with a deliberate bug in commit seven).
+Keep the practice branches unchanged in the shared repository.
+
+For Day 2, follow [Lab 4](labs/04-protect-main.md) to copy these branches into an
+empty personal repository with their history. Do not use **Use this template**:
+it discards the history required by Lab 6.
+
 ## Run the checks yourself
 
 ```bash

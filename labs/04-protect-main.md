@@ -4,25 +4,35 @@
 
 From today you work in **your own copy**, so you are the admin and can change settings.
 
-## 1. Create your copy from the template
+## 1. Create an empty repository for your copy
 
-1. Open the shared repo `https://github.com/<training-org>/ccc-data-team-lab`.
-2. Click **Use this template** > **Create a new repository**.
-3. Tick **Include all branches** (you need the practice branches later).
-4. Owner: **your own account**. Name: `ccc-data-team-lab`. Visibility: **Public** (sample data only).
+> Do **not** use **Use this template** for these labs. GitHub templates copy files but not the original commit history, and their copied branches have unrelated histories. Lab 6 needs the twelve original practice commits.
+
+1. On GitHub, click **+** > **New repository**.
+2. Owner: **your own account**. Name: `ccc-data-team-lab`. Visibility: **Public** (sample data only).
    > Rules on *private* repos need a paid GitHub plan. Public keeps the labs working on a free account.
-5. **Create repository**.
+3. Leave **Add a README file**, **Add .gitignore**, and **Choose a license** unset. The repository must be empty.
+4. **Create repository**.
 
-## 2. Clone your copy
+## 2. Copy the three lab branches with their history
+
+Clone the shared repo into a **new** folder, separate from your Day 1 clone. Replace `<your-handle>` with your actual handle.
 
 ```bash
 cd ~/github-workshop
-git clone https://github.com/<your-handle>/ccc-data-team-lab.git my-lab
+git clone --branch main https://github.com/ccc-workshop/ccc-data-team-lab.git my-lab
 cd my-lab
+git branch --no-track practice/merge-conflict origin/practice/merge-conflict
+git branch --no-track bisect-practice origin/bisect-practice
+git remote rename origin workshop
+git remote add origin https://github.com/<your-handle>/ccc-data-team-lab.git
+git push -u origin main practice/merge-conflict bisect-practice
+git remote remove workshop
 git branch -a
+git rev-list --count main..bisect-practice
 ```
 
-You should see `remotes/origin/bisect-practice` and `remotes/origin/practice/merge-conflict`.
+You should see `remotes/origin/bisect-practice` and `remotes/origin/practice/merge-conflict`, and the commit count should be **12**. Your `origin` now points to your personal repo; the shared repo is unchanged.
 
 ## 3. Run the checks once
 
