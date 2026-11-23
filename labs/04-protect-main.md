@@ -43,7 +43,8 @@ You should see `remotes/origin/bisect-practice` and `remotes/origin/practice/mer
 
 ## 4. Add a ruleset for `main`
 
-1. **Settings** > **Rules** > **Rulesets** > **New ruleset** > **New branch ruleset**.
+1. Open your learner repository's **Settings** tab. In the left sidebar under **Code, planning, and automation**, click **Rulesets** (expand it if needed) and open the ruleset list. Choose **New ruleset** > **New branch ruleset**.
+   > Some GitHub layouts show **Rules** > **Rulesets** instead. This is not a setting on the **General** page or in the organization's settings.
 2. Name: `protect-main`. Enforcement status: **Active**.
 3. **Target branches** > **Add target** > **Include default branch**.
 4. Tick:
