@@ -71,9 +71,11 @@ Same answer, no typing. Any script that exits `0` for good and `1` for bad works
 
 ```bash
 git blame sql/views/active_licenses.sql
-git blame -L '/WHERE/,+2' sql/views/active_licenses.sql
+MSYS_NO_PATHCONV=1 git blame -L '/WHERE/,+2' -- sql/views/active_licenses.sql
 git show <sha>
 ```
+
+The `-L '/WHERE/,+2'` option shows two lines starting at the first match for `WHERE`. In Git Bash on Windows, `MSYS_NO_PATHCONV=1` prevents that search expression from being converted into a Windows path; it applies only to this command. Alternatively, use `git blame -L 11,12 -- sql/views/active_licenses.sql` to select those lines by number.
 
 The commit message says *Tidy active licenses view formatting* - but it changed behavior. That is why small, honest commits and reviews matter.
 
