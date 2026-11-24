@@ -2,12 +2,12 @@
 
 **Scenario:** the dashboard team says the *active licenses* view started including **pending** licenses some time in the last two weeks. Twelve commits landed on the `bisect-practice` branch in that time. Which one broke it, who made it, and how do we undo it safely?
 
-**Where:** your own copy (`~/github-workshop/my-lab`), Git Bash.
+**Where:** your own copy, inside `ccc-workshop/my-lab`. In VS Code, use **File > Open Folder** to open `my-lab`, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/my-lab`.
 
 ## 1. Confirm the problem
 
 ```bash
-cd ~/github-workshop/my-lab
+git status
 git switch bisect-practice
 sh scripts/check_active_view.sh
 git log --oneline main..bisect-practice

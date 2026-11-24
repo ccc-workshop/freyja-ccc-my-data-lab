@@ -4,6 +4,8 @@
 
 From today you work in **your own copy in the `ccc-workshop` organization**. Each learner must have **Admin** access to their own repository so they can change settings.
 
+**Starting folder:** open `ccc-data-team-lab` inside your local `ccc-workshop` folder in VS Code, then open a **new Git Bash terminal**. Run `pwd` and `git status` to confirm you are at the shared repository's root. This lab creates `my-lab` beside it, not inside it.
+
 ## 1. Create an empty repository for your copy
 
 > Do **not** use **Use this template** for these labs. GitHub templates copy files but not the original commit history, and their copied branches have unrelated histories. Lab 6 needs the twelve original practice commits.
@@ -19,8 +21,10 @@ From today you work in **your own copy in the `ccc-workshop` organization**. Eac
 
 Clone the shared repo into a **new** folder, separate from your Day 1 clone. Replace `<your-handle>` in the destination repo URL with your actual handle; the owner stays `ccc-workshop`. The local folder stays `my-lab` so the remaining lab commands still work; it does not need to match the GitHub repo name.
 
+Before running the commands, check your `ccc-workshop` folder in File Explorer. If `my-lab` already exists, stop and ask the instructor before reusing it; do not delete it or clone inside it.
+
 ```bash
-cd ~/github-workshop
+cd ..
 git clone --branch main https://github.com/ccc-workshop/ccc-data-team-lab.git my-lab
 cd my-lab
 git branch --no-track practice/merge-conflict origin/practice/merge-conflict
@@ -34,6 +38,16 @@ git rev-list --count main..bisect-practice
 ```
 
 You should see `remotes/origin/bisect-practice` and `remotes/origin/practice/merge-conflict`, and the commit count should be **12**. Your `origin` now points to your learner-specific repo in `ccc-workshop`; the shared repo is unchanged.
+
+The first `cd ..` moved from `ccc-data-team-lab` up to its parent, `ccc-workshop`. You are now in `ccc-workshop/my-lab`.
+
+Switch VS Code to your new repository:
+
+```bash
+code -r .
+```
+
+Alternatively, use **File > Open Folder** and select `my-lab` inside `ccc-workshop`. Open a **new Git Bash terminal** and run `pwd` and `git status`; the location should end in `/ccc-workshop/my-lab`. Use this repository for the rest of this lab, Labs 5-6, and Lab 8.
 
 ## 3. Run the checks once
 

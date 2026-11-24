@@ -2,12 +2,12 @@
 
 **Goal:** the daily loop on your own machine - branch, edit, stage, commit, push - then a review with a **suggested change**.
 
-**Where:** your clone of the shared repo from Lab 0 (`~/github-workshop/ccc-data-team-lab`) in a Git Bash terminal.
+**Where:** your clone of the shared repo from Lab 0, inside `ccc-workshop/ccc-data-team-lab`. In VS Code, use **File > Open Folder** to open that repository, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/ccc-data-team-lab`.
 
 ## 1. Get the latest `main`
 
 ```bash
-cd ~/github-workshop/ccc-data-team-lab
+git status
 git switch main
 git pull
 git log --oneline -5

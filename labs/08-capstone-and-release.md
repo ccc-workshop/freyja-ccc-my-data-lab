@@ -2,12 +2,12 @@
 
 **Goal:** put the whole flow together in your own copy - issue, branch, commit, pull request, checks, merge - then tag and publish a release.
 
-**Where:** your own copy (`~/github-workshop/my-lab`).
+**Where:** back in your own copy, inside `ccc-workshop/my-lab`, **not** Lab 7's `mistakes-lab`. In VS Code, use **File > Open Folder** to open `my-lab`, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/my-lab`.
 
 ## 1. Tag the starting point
 
 ```bash
-cd ~/github-workshop/my-lab
+git status
 git switch main
 git pull
 git tag -a v1.0 -m "Workshop baseline"

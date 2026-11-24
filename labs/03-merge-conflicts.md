@@ -28,8 +28,10 @@ Everyone changes **the same line** of `docs/refresh-schedule.md`. The first PR t
 
 The repo has a branch called `practice/merge-conflict` that changed the `status` row of the data dictionary differently from `main`.
 
+**Where:** `ccc-workshop/ccc-data-team-lab`. In VS Code, use **File > Open Folder** to open that repository, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/ccc-data-team-lab`.
+
 ```bash
-cd ~/github-workshop/ccc-data-team-lab
+git status
 git switch main
 git pull
 git switch -c <your-handle>/conflict-practice origin/practice/merge-conflict

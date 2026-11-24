@@ -3,6 +3,31 @@
 A practice repository for the **GitHub for Developers** workshop.
 Everything in here is fictional sample data. No real license, business or person data belongs in this repo.
 
+## Your workshop folders
+
+Create a folder named `ccc-workshop` anywhere on your computer. It is just a
+container, **not a Git repository**; do not run `git init` in it.
+
+```text
+ccc-workshop/
+|-- ccc-data-team-lab/   Shared repository; cloned in Lab 0 for Labs 0-3
+|-- my-lab/              Your own copy; created in Lab 4 for Labs 4-6 and 8
+`-- mistakes-lab/        Local scratch repository; created in Lab 7
+```
+
+Only the first repository exists after Lab 0. Create the others when their labs
+tell you to. No instructor rehearsal folders are needed.
+
+Open the **specific repository folder** in VS Code, not the outer `ccc-workshop`
+folder. Use **File > Open Folder**, then **Terminal > New Terminal** with the
+**Git Bash** profile. Run `pwd` to check your location and `git status` to check
+the repository before starting a lab. Commands assume you are at that
+repository's root unless a step says otherwise.
+
+The local folder `ccc-workshop` and the GitHub organization `ccc-workshop` share
+a name but are different things. Your local `my-lab` folder connects to your
+GitHub repository named `<your-handle>-my-data-lab`; the names do not need to match.
+
 ## What's in here
 
 | Folder | What it holds |

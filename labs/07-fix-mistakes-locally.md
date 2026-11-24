@@ -6,14 +6,21 @@
 
 ## 0. Make a scratch repo
 
+**Starting folder:** open `my-lab` inside your `ccc-workshop` folder in VS Code, then open a **new Git Bash terminal**. Run `pwd` and `git status` to confirm you are at `ccc-workshop/my-lab`.
+
+The commands below move up one level and create `mistakes-lab` **beside** `my-lab`, not inside it. If `mistakes-lab` already exists, stop and ask the instructor before reusing it; do not delete it or continue the setup in an old repository.
+
 ```bash
-cd ~/github-workshop
+cd ..
 mkdir mistakes-lab && cd mistakes-lab
 git init
 echo "-- Purpose: Licenses by status." > by_status.sql
 git add by_status.sql
 git commit -m "Add by status qeury"
+code -r .
 ```
+
+VS Code now opens the scratch repository. Alternatively, use **File > Open Folder** and select `mistakes-lab` inside `ccc-workshop`. Open a **new Git Bash terminal** and run `pwd` and `git status`; the location should end in `/ccc-workshop/mistakes-lab`. All remaining commands in this lab run here. This local-only repository needs no GitHub remote.
 
 ## 1. Typo in the last commit message - amend
 

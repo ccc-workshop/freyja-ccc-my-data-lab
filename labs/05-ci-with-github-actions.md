@@ -2,7 +2,7 @@
 
 **Goal:** see a workflow stop a bad change before it reaches `main`, then fix it.
 
-**Where:** your own copy (`~/github-workshop/my-lab`).
+**Where:** your own copy, inside `ccc-workshop/my-lab`. In VS Code, use **File > Open Folder** to open `my-lab`, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/my-lab`.
 
 ## 1. Read the workflow
 
@@ -17,7 +17,7 @@ Open `scripts/check_sql.py` and read the three house rules at the top.
 ## 2. Break a rule on purpose
 
 ```bash
-cd ~/github-workshop/my-lab
+git status
 git switch main
 git pull
 git switch -c <your-handle>/top-counties
