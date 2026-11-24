@@ -65,6 +65,15 @@ Save edits with `Ctrl+S` before staging or running checks.
   If Git says `lg` or `st` is not a command, use the full command shown above it.
 - `git log`, `git diff`, or `git show` may open a scrolling viewer. Press `q`
   to return to the prompt.
+- A number after a display command limits its output: `git log -5` shows at most
+  five commits; `git reflog -6` shows at most six recorded local HEAD movements.
+  Neither command moves a branch or undoes work.
+- `HEAD` names your currently checked-out commit. `HEAD~1` means its first parent;
+  `HEAD~2` follows that first-parent link twice. These are commit locations, not
+  display limits. `git reset --hard HEAD~1` changes history and files; it is not
+  a request to show one entry.
+- `origin` is a remote's local nickname. `origin/main` is your last fetched
+  remote-tracking snapshot of its main branch, not a live view of GitHub.
 - Do not run `code -r .` during these labs: `.` means the terminal's current
   folder, and `-r` reuses the current VS Code window, replacing its open folder
   and potentially interrupting terminals. No lab needs you to reopen VS Code.
@@ -109,8 +118,8 @@ it discards the history required by Lab 6.
 Run these from a repository root, not from the outer `ccc-workshop` folder:
 
 ```bash
-python scripts/check_sql.py
-python -m unittest discover -s python/tests -v
+python scripts/check_sql.py                      # run the SQL house-rule checker without connecting to a database
+python -m unittest discover -s python/tests -v    # run unittest as a module; find tests in python/tests and list each test verbosely
 ```
 
 Both checks also run automatically in GitHub Actions on every pull request.

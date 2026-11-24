@@ -9,25 +9,25 @@
 `sh` runs the provided check script in a shell. `BAD` and its nonzero exit status are expected here; they indicate the deliberate practice bug, not a setup failure.
 
 ```bash
-git status
-git switch bisect-practice
-sh scripts/check_active_view.sh
-git log --oneline main..bisect-practice
+git status                            # confirm the working tree is clean
+git switch bisect-practice             # check out the branch containing the deliberate bug
+sh scripts/check_active_view.sh        # run the checker in a shell; BAD is expected on this branch
+git log --oneline main..bisect-practice # compact commit list; two dots means commits on bisect-practice that are not on main
 ```
 
 The check prints `BAD`. On `main` it is fine:
 
 ```bash
-git switch main
-sh scripts/check_active_view.sh
-git switch bisect-practice
+git switch main                       # check out the known-good branch
+sh scripts/check_active_view.sh        # run the same checker; expect GOOD
+git switch bisect-practice             # return to the buggy branch before investigating
 ```
 
 ## 2. Look at what changed (diff)
 
 ```bash
-git diff main...bisect-practice --stat
-git diff main...bisect-practice -- sql/views/active_licenses.sql
+git diff main...bisect-practice --stat   # three dots: compare the common ancestor to bisect-practice; --stat summarizes files/line counts
+git diff main...bisect-practice -- sql/views/active_licenses.sql   # show that comparison's actual edits for one file; -- separates revisions from the path
 ```
 
 (Three dots = only what changed on `bisect-practice` since it branched off `main`.)
@@ -37,9 +37,9 @@ You can see the bad line - but not *which* commit added it or *why*. With hundre
 ## 3. Bisect by hand
 
 ```bash
-git bisect start
-git bisect bad                 # the current commit is bad
-git bisect good main           # main is known good
+git bisect start               # begin a search for the first commit that introduced a problem
+git bisect bad                 # label the currently checked-out commit as failing
+git bisect good main           # label main as passing; Git selects a commit between good and bad to test
 ```
 
 Git temporarily checks out older commits, so files in **my-lab** may change and the terminal may show a detached HEAD. That is expected; do not edit files or switch branches during the search.
@@ -47,7 +47,7 @@ Git temporarily checks out older commits, so files in **my-lab** may change and 
 Test the selected commit:
 
 ```bash
-sh scripts/check_active_view.sh
+sh scripts/check_active_view.sh   # test the commit Git selected; use its GOOD/BAD result for your next bisect answer
 ```
 
 Then run **exactly one** command: `git bisect good` if it printed `GOOD`, or `git bisect bad` if it printed `BAD`. Do not run both.
@@ -55,7 +55,7 @@ Then run **exactly one** command: `git bisect good` if it printed `GOOD`, or `gi
 Repeat until Git prints **`<sha> is the first bad commit`** (about 4 rounds for 12 commits). Note the sha, author and message.
 
 ```bash
-git bisect reset               # go back to where you started
+git bisect reset               # end the search and restore the branch/commit checked out before bisect; not a git reset --hard command
 ```
 
 ## 4. Bisect automatically
@@ -63,9 +63,9 @@ git bisect reset               # go back to where you started
 Let Git run the check for you:
 
 ```bash
-git bisect start bisect-practice main
-git bisect run sh scripts/check_active_view.sh
-git bisect reset
+git bisect start bisect-practice main         # start with bisect-practice as BAD and main as GOOD, in that order
+git bisect run sh scripts/check_active_view.sh # run the checker at each selected commit; exit 0 means good, exit 1 means bad here
+git bisect reset                             # finish bisect and return to the branch/commit where you started
 ```
 
 Same answer, no typing. Any script that exits `0` for good and `1` for bad works - a unit test, a SQL check, a row count.
@@ -73,7 +73,7 @@ Same answer, no typing. Any script that exits `0` for good and `1` for bad works
 ## 5. Who changed that line, and why (blame)
 
 ```bash
-git blame sql/views/active_licenses.sql
+git blame sql/views/active_licenses.sql   # annotate each line with the commit ID, author and date that last changed it
 ```
 
 Find the line containing `PENDING`. The first value on that row is the commit ID (SHA) that last changed it; the author and date follow. It should match the first bad commit found by bisect.
@@ -81,7 +81,7 @@ Find the line containing `PENDING`. The first value on that row is the commit ID
 Copy that commit ID and use it to inspect the commit:
 
 ```bash
-git show <sha>
+git show <sha>   # inspect the chosen commit's message and patch; replace <sha> with its actual commit ID
 ```
 
 Replace `<sha>` with your actual commit ID, without angle brackets. This shows the commit message and the changes made in that commit. Keep the ID for the revert in the next step.
@@ -95,16 +95,16 @@ In VS Code you can also see blame inline: open the file and hover the line, or u
 `git revert` adds a **new** commit that undoes the bad one. History is not rewritten, so it is safe on shared branches.
 
 ```bash
-git revert <sha> --no-edit
-sh scripts/check_active_view.sh   # GOOD again
-git log --oneline --graph --decorate --all -5
+git revert <sha> --no-edit        # create a NEW commit undoing <sha>; --no-edit accepts the prepared message
+sh scripts/check_active_view.sh   # test the current files; expect GOOD after the revert
+git log --oneline --graph --decorate --all -5   # compact graph and branch labels across all refs; at most 5 commits
 # Or, with the Lab 2 alias: git lg -5
 ```
 
 ## 7. Ship the fix through a pull request
 
 ```bash
-git push -u origin bisect-practice
+git push -u origin bisect-practice   # upload the practice branch including the revert; -u remembers its upstream
 ```
 
 Open a pull request from `bisect-practice` into `main`. The checks run, and when they are green, **Merge pull request**.

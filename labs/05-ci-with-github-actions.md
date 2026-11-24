@@ -19,10 +19,10 @@ Open `scripts/check_sql.py` and read the three house rules at the top.
 Check that `git status` is clean before switching branches. Save the new SQL file with `Ctrl+S` before `git add`.
 
 ```bash
-git status
-git switch main
-git pull
-git switch -c <your-handle>/top-counties
+git status                            # confirm a clean working tree before changing branches
+git switch main                       # check out local main
+git pull                              # fetch and integrate the latest main from its upstream
+git switch -c <your-handle>/top-counties   # -c creates a branch at this commit and switches to it
 ```
 
 Create `sql/reports/top_counties.sql`:
@@ -33,9 +33,9 @@ FROM rpt.active_licenses
 ```
 
 ```bash
-git add sql/reports/top_counties.sql
-git commit -m "Add top counties report"
-git push -u origin <your-handle>/top-counties
+git add sql/reports/top_counties.sql       # stage this new saved file; commit -a would not include an untracked file
+git commit -m "Add top counties report"    # save staged changes locally; -m supplies the message
+git push -u origin <your-handle>/top-counties   # upload the branch; -u remembers its upstream for later push/pull
 ```
 
 Open a pull request into `main`.
@@ -61,8 +61,8 @@ ORDER BY active_count DESC;
 ```
 
 ```bash
-git commit -am "Follow SQL house rules in top counties report"
-git push
+git commit -am "Follow SQL house rules in top counties report"   # -a stages tracked-file edits; -m supplies the message
+git push   # upload the fix to this branch's configured upstream; the PR updates automatically
 ```
 
 The check runs again and turns **green**. **Merge pull request** > **Delete branch**.
@@ -70,8 +70,8 @@ The check runs again and turns **green**. **Merge pull request** > **Delete bran
 ## 5. Optional - run the same checks locally (needs Python)
 
 ```bash
-python scripts/check_sql.py
-python -m unittest discover -s python/tests -v
+python scripts/check_sql.py                      # run the SQL house-rule checker without executing SQL against a database
+python -m unittest discover -s python/tests -v    # -m runs unittest as a module; discover finds tests; -s selects the folder; -v lists each test
 ```
 
 ## 6. Optional - add a status badge
