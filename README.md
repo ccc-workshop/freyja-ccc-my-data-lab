@@ -60,6 +60,9 @@ Save edits with `Ctrl+S` before staging or running checks.
   Some labs deliberately produce an error; those steps say what to expect.
 - A `#` in a Bash command starts an explanatory comment. `>` overwrites a file;
   `>>` appends to it. Only use the provided file-writing commands in the stated lab.
+- Full commands work without shortcuts. Where a Lab 2 alias is available, a
+  second, commented line shows the equivalent shortcut. Use either form, not both.
+  If Git says `lg` or `st` is not a command, use the full command shown above it.
 - `git log`, `git diff`, or `git show` may open a scrolling viewer. Press `q`
   to return to the prompt.
 - Do not run `code -r .` during these labs: `.` means the terminal's current

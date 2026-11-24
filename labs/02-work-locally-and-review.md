@@ -107,17 +107,24 @@ git fetch --prune
 
 ## 9. Make history easy to read (aliases)
 
-These `--global` aliases apply to all your repositories. `lg` is a shortcut for the graph-style log; `st` is a short status display. Later labs use `git lg`.
+Aliases are optional shortcuts, not built-in Git commands. These `--global` aliases apply to all your repositories. `lg` is a shortcut for the graph-style log; `st` is a short status display. Skip the setup if you do not want them; every lab shows the full command too.
 
 ```bash
 git config --global alias.lg "log --oneline --graph --decorate --all"
 git config --global alias.st "status -sb"
-git lg -15
-git st
+```
+
+Use the full command **or** its shortcut, not both. The commented shortcut lines below require the aliases above; a line starting with `#` does not execute.
+
+```bash
+git log --oneline --graph --decorate --all -15
+# Or, with the Lab 2 alias: git lg -15
+git status -sb
+# Or, with the Lab 2 alias: git st
 ```
 
 ## Done when
 
 - [ ] Your report query is on `main` through a reviewed PR
 - [ ] You committed a reviewer's suggestion and pulled it locally
-- [ ] Your local branch is deleted and `git lg` shows the merge
+- [ ] Your local branch is deleted and the graph-style log shows the merge

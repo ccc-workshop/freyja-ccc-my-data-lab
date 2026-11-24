@@ -65,7 +65,8 @@ git push -u origin <issue-number>-expiring-by-type
 git switch main          # leave the local feature branch after the PR is merged
 git pull --tags          # update main and fetch the release tags
 git tag
-git lg -10
+git log --oneline --graph --decorate --all -10
+# Or, with the Lab 2 alias: git lg -10
 ```
 
 ## Done when

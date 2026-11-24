@@ -61,7 +61,8 @@ printf 'SELECT status, COUNT(*) AS n\n' >> by_status.sql
 git commit -am "Start status query"
 printf 'FROM stg.licenses\nGROUP BY status;\n' >> by_status.sql
 git commit -am "Finish status query"
-git lg
+git log --oneline --graph --decorate --all
+# Or, with the Lab 2 alias: git lg
 ```
 
 Keep those commits on a new branch, then move `main` back to where you started. Run `git status` first; it should say the working tree is clean. `HEAD~2` means two commits before your current commit.
@@ -70,7 +71,8 @@ Keep those commits on a new branch, then move `main` back to where you started. 
 git status
 git branch feature/status-report   # a branch label on your work
 git reset --hard HEAD~2            # move main back two commits
-git lg                             # main is back; the feature branch has the work
+git log --oneline --graph --decorate --all   # main is back; the feature branch has the work
+# Or, with the Lab 2 alias: git lg
 git switch feature/status-report
 ```
 
@@ -148,7 +150,8 @@ git switch main
 echo "Owner: data team" >> notes.md
 git commit -am "Add owner to notes"      # main has moved on since the branch was made
 git cherry-pick <sha-of-start-status-query>
-git lg                                    # same change, new commit (new sha) on main
+git log --oneline --graph --decorate --all   # same change, new commit (new sha) on main
+# Or, with the Lab 2 alias: git lg
 ```
 
 `main` now has the `SELECT` line but not the `FROM` and `GROUP BY` lines. Cherry-pick copied one commit's change; it did not merge the whole feature branch.

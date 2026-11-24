@@ -97,7 +97,8 @@ In VS Code you can also see blame inline: open the file and hover the line, or u
 ```bash
 git revert <sha> --no-edit
 sh scripts/check_active_view.sh   # GOOD again
-git lg -5
+git log --oneline --graph --decorate --all -5
+# Or, with the Lab 2 alias: git lg -5
 ```
 
 ## 7. Ship the fix through a pull request

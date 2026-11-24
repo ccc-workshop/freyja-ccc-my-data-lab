@@ -56,7 +56,8 @@ Automatic merge failed; fix conflicts and then commit the result.
    ```bash
    git add docs/data-dictionary.md
    git commit --no-edit
-   git lg -8
+   git log --oneline --graph --decorate --all -8
+   # Or, with the Lab 2 alias: git lg -8
    git push -u origin <your-handle>/conflict-practice
    ```
 
