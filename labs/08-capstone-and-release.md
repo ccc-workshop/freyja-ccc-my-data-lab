@@ -2,9 +2,11 @@
 
 **Goal:** put the whole flow together in your own copy - issue, branch, commit, pull request, checks, merge - then tag and publish a release.
 
-**Where:** back in your own copy, inside `ccc-workshop/my-lab`, **not** Lab 7's `mistakes-lab`. In VS Code, use **File > Open Folder** to open `my-lab`, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/my-lab`.
+**Terminal folder:** back in `ccc-workshop/my-lab`, **not** Lab 7's `mistakes-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd`: from `mistakes-lab`, run `cd ../my-lab`; from the parent, run `cd my-lab`; if already in `my-lab`, stay there. If elsewhere, right-click `my-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/my-lab`. Edit files under **my-lab** and use your learner repository in the browser.
 
 ## 1. Tag the starting point
+
+Check that `git status` is clean before switching branches. The tag commands publish a milestone to your learner repository; run them once. If `v1.0` already exists from a rehearsal, ask the instructor rather than deleting or moving it.
 
 ```bash
 git status
@@ -40,7 +42,7 @@ ORDER BY expiring_count DESC;
 ```
 
 ```bash
-git add sql/reports/expiring_soon_by_type.sql
+git add sql/reports/expiring_soon_by_type.sql   # save the file first (Ctrl+S)
 git commit -m "Add expiring soon by type report"
 git push -u origin <issue-number>-expiring-by-type
 ```
@@ -60,7 +62,8 @@ git push -u origin <issue-number>-expiring-by-type
 4. **Publish release**.
 
 ```bash
-git pull --tags
+git switch main          # leave the local feature branch after the PR is merged
+git pull --tags          # update main and fetch the release tags
 git tag
 git lg -10
 ```

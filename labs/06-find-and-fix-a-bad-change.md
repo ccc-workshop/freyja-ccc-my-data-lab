@@ -2,9 +2,11 @@
 
 **Scenario:** the dashboard team says the *active licenses* view started including **pending** licenses some time in the last two weeks. Twelve commits landed on the `bisect-practice` branch in that time. Which one broke it, who made it, and how do we undo it safely?
 
-**Where:** your own copy, inside `ccc-workshop/my-lab`. In VS Code, use **File > Open Folder** to open `my-lab`, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/my-lab`.
+**Terminal folder:** `ccc-workshop/my-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd` in your existing Git Bash terminal. If in the parent, run `cd my-lab`; if elsewhere, right-click `my-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/my-lab` and `git status` is clean. Inspect files under **my-lab** in Explorer.
 
 ## 1. Confirm the problem
+
+`sh` runs the provided check script in a shell. `BAD` and its nonzero exit status are expected here; they indicate the deliberate practice bug, not a setup failure.
 
 ```bash
 git status
@@ -40,14 +42,15 @@ git bisect bad                 # the current commit is bad
 git bisect good main           # main is known good
 ```
 
-Git checks out a commit halfway between. Test it and tell Git the answer:
+Git temporarily checks out older commits, so files in **my-lab** may change and the terminal may show a detached HEAD. That is expected; do not edit files or switch branches during the search.
+
+Test the selected commit:
 
 ```bash
 sh scripts/check_active_view.sh
-git bisect good                # if it printed GOOD
-# or
-git bisect bad                 # if it printed BAD
 ```
+
+Then run **exactly one** command: `git bisect good` if it printed `GOOD`, or `git bisect bad` if it printed `BAD`. Do not run both.
 
 Repeat until Git prints **`<sha> is the first bad commit`** (about 4 rounds for 12 commits). Note the sha, author and message.
 

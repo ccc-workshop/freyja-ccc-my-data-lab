@@ -2,9 +2,11 @@
 
 **Goal:** the daily loop on your own machine - branch, edit, stage, commit, push - then a review with a **suggested change**.
 
-**Where:** your clone of the shared repo from Lab 0, inside `ccc-workshop/ccc-data-team-lab`. In VS Code, use **File > Open Folder** to open that repository, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/ccc-data-team-lab`.
+**Terminal folder:** `ccc-workshop/ccc-data-team-lab`. Keep `ccc-workshop` open in VS Code. In your existing Git Bash terminal, run `pwd`; if already in this repository, stay there. If in the parent, run `cd ccc-data-team-lab`. If elsewhere, right-click `ccc-data-team-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/ccc-data-team-lab`. Edit files under **ccc-data-team-lab** in Explorer, not another copy.
 
 ## 1. Get the latest `main`
+
+Run `git status` first. Continue only with a clean working tree; ask the instructor about unexpected changes.
 
 ```bash
 git status
@@ -38,6 +40,8 @@ ORDER BY license_type, county;
 ```
 
 ## 4. Stage and commit (the two-stage commit)
+
+Save the new file with `Ctrl+S`. `git add` stages the saved file; `git diff --staged` shows what the commit will contain. Press `q` if the diff opens in a scrolling viewer.
 
 ```bash
 git status                      # the file is untracked
@@ -102,6 +106,8 @@ git fetch --prune
 ```
 
 ## 9. Make history easy to read (aliases)
+
+These `--global` aliases apply to all your repositories. `lg` is a shortcut for the graph-style log; `st` is a short status display. Later labs use `git lg`.
 
 ```bash
 git config --global alias.lg "log --oneline --graph --decorate --all"

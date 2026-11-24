@@ -18,11 +18,53 @@ ccc-workshop/
 Only the first repository exists after Lab 0. Create the others when their labs
 tell you to. No instructor rehearsal folders are needed.
 
-Open the **specific repository folder** in VS Code, not the outer `ccc-workshop`
-folder. Use **File > Open Folder**, then **Terminal > New Terminal** with the
-**Git Bash** profile. Run `pwd` to check your location and `git status` to check
-the repository before starting a lab. Commands assume you are at that
-repository's root unless a step says otherwise.
+Keep the outer **`ccc-workshop` folder open in VS Code** for the whole class.
+Expand the appropriate child folder in Explorer to edit its files. The folder
+open in VS Code and the terminal's current directory are separate: `cd` changes
+only the terminal location, not the VS Code window.
+
+Each lab identifies its **terminal folder**. To start a terminal there, right-click
+that folder in VS Code Explorer and choose **Open in Integrated Terminal**.
+Use **Git Bash**, not PowerShell; Lab 0 explains how to set the default profile.
+You can also keep using an existing Git Bash terminal:
+
+| Current terminal location | Desired location | Command |
+| --- | --- | --- |
+| `ccc-workshop` | Shared repo | `cd ccc-data-team-lab` |
+| `ccc-workshop` | Your copy | `cd my-lab` |
+| Any of the three repo roots | Parent `ccc-workshop` | `cd ..` |
+| `my-lab` | Scratch repo | `cd ../mistakes-lab` |
+| `mistakes-lab` | Your copy | `cd ../my-lab` |
+
+Run `pwd` first; do not assume a reused or new terminal starts in the right place.
+`pwd` prints the current directory; `cd ..` moves up exactly one level. If you
+are elsewhere or unsure, use Explorer's **Open in Integrated Terminal** rather
+than guessing how many levels to move. Paths containing spaces must be quoted
+when typed after `cd`.
+
+Once inside the intended repository, run `git status`. Before switching branches
+or starting another exercise, save your files and check for a clean working tree.
+If there are unexpected changes, stop and ask the instructor; do not discard them
+just to continue. When multiple repositories appear in VS Code Source Control,
+select the intended repository; terminal Git commands use the terminal directory.
+
+File paths in the guides are relative to the lab's repository. For example,
+Lab 5's `README.md` means `my-lab/README.md` in Explorer, not the shared copy.
+Save edits with `Ctrl+S` before staging or running checks.
+
+### Reading the commands
+
+- Replace placeholders such as `<your-handle>` and `<sha>` with actual values,
+  without angle brackets. They are not literal command text.
+- Run commands in order and read the output. Stop on an unexpected error.
+  Some labs deliberately produce an error; those steps say what to expect.
+- A `#` in a Bash command starts an explanatory comment. `>` overwrites a file;
+  `>>` appends to it. Only use the provided file-writing commands in the stated lab.
+- `git log`, `git diff`, or `git show` may open a scrolling viewer. Press `q`
+  to return to the prompt.
+- Do not run `code -r .` during these labs: `.` means the terminal's current
+  folder, and `-r` reuses the current VS Code window, replacing its open folder
+  and potentially interrupting terminals. No lab needs you to reopen VS Code.
 
 The local folder `ccc-workshop` and the GitHub organization `ccc-workshop` share
 a name but are different things. Your local `my-lab` folder connects to your
@@ -60,6 +102,8 @@ learner needs Admin access to their repository. Do not use **Use this template**
 it discards the history required by Lab 6.
 
 ## Run the checks yourself
+
+Run these from a repository root, not from the outer `ccc-workshop` folder:
 
 ```bash
 python scripts/check_sql.py

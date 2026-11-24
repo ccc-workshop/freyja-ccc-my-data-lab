@@ -2,7 +2,7 @@
 
 **Goal:** see a workflow stop a bad change before it reaches `main`, then fix it.
 
-**Where:** your own copy, inside `ccc-workshop/my-lab`. In VS Code, use **File > Open Folder** to open `my-lab`, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/my-lab`.
+**Terminal folder:** `ccc-workshop/my-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd` in your existing Git Bash terminal. If in the parent, run `cd my-lab`; if elsewhere, right-click `my-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/my-lab`. Edit files under **my-lab** in Explorer, and use your learner repository in the browser.
 
 ## 1. Read the workflow
 
@@ -15,6 +15,8 @@ Open `.github/workflows/checks.yml` in VS Code and find:
 Open `scripts/check_sql.py` and read the three house rules at the top.
 
 ## 2. Break a rule on purpose
+
+Check that `git status` is clean before switching branches. Save the new SQL file with `Ctrl+S` before `git add`.
 
 ```bash
 git status
@@ -46,7 +48,7 @@ Open a pull request into `main`.
 
 ## 4. Fix it
 
-Replace the file contents with:
+Replace the file contents with the following and **save**. `git commit -am` includes changes to already tracked files; it does not include new untracked files.
 
 ```sql
 -- Purpose: Counties with the most active licenses.

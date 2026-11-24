@@ -28,7 +28,7 @@ Everyone changes **the same line** of `docs/refresh-schedule.md`. The first PR t
 
 The repo has a branch called `practice/merge-conflict` that changed the `status` row of the data dictionary differently from `main`.
 
-**Where:** `ccc-workshop/ccc-data-team-lab`. In VS Code, use **File > Open Folder** to open that repository, then open a **new Git Bash terminal**. Run `pwd` to confirm the location ends in `/ccc-workshop/ccc-data-team-lab`.
+**Terminal folder:** `ccc-workshop/ccc-data-team-lab`. Keep `ccc-workshop` open in VS Code. Check `pwd` in your existing Git Bash terminal. If in the parent, run `cd ccc-data-team-lab`; if elsewhere, right-click `ccc-data-team-lab` in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop/ccc-data-team-lab` and `git status` is clean before starting. Edit files under **ccc-data-team-lab** in Explorer.
 
 ```bash
 git status
@@ -50,7 +50,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 
    `| status | VARCHAR(20) | Active, Pending, Suspended or Expired; trimmed and uppercased before reporting |`
 
-3. Make sure no `<<<<<<<`, `=======` or `>>>>>>>` lines are left.
+3. Make sure no `<<<<<<<`, `=======` or `>>>>>>>` lines are left, then **save the file** with `Ctrl+S`.
 4. Finish the merge and push your branch:
 
    ```bash

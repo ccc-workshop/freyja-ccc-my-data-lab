@@ -12,13 +12,15 @@ git --version
 code --version
 ```
 
-Both should print a version number. If `code` is not found, open VS Code and run *Shell Command: Install 'code' command in PATH* (`Ctrl+Shift+P`).
+Both should print a version number. `code --version` only reports the version; it does not change the open folder. If `code` is not found on Windows, ask the instructor to help add VS Code to PATH (the Windows installer has an **Add to PATH** option), then open a new terminal.
 
 Optional (used in some checks): `python --version`. You can do every lab without Python.
 
 ## 2. Tell Git who you are
 
 Use the **same email** that is on your GitHub account (or your GitHub no-reply address).
+
+These `--global` settings apply to all repositories for your Windows user, not just this workshop. If this is an existing development machine, review your settings first with `git config --global --list` and ask before replacing settings you need for other work. `core.editor` tells Git to open VS Code for commit messages and wait until you close the message's editor tab; it does not change your workspace folder.
 
 ```bash
 git config --global user.name "Your Name"
@@ -38,13 +40,19 @@ git config --global --list
 ## 4. Clone the workshop repository
 
 1. In Windows File Explorer, choose where to keep your class work and create a folder named `ccc-workshop`. If you already have that folder, use it.
-2. In VS Code, choose **File > Open Folder** and open that `ccc-workshop` folder.
-3. Open a **new Git Bash terminal**. Run `pwd` and confirm the location ends in `/ccc-workshop`. Its earlier path can be different for every learner; spaces in the path are fine.
-4. If `ccc-data-team-lab` was already cloned here, do not clone it again; open that repository folder and run `git status` instead. Otherwise, run:
+2. In VS Code, choose **File > Open Folder** and open that `ccc-workshop` folder **only if it is not already open**. Save any work first; opening a different folder replaces the current window's workspace. Keep `ccc-workshop` open for the rest of the class.
+3. Use your existing **Git Bash terminal**, or open one if needed. Run `pwd` and confirm the location ends in `/ccc-workshop`. If it does not, right-click the `ccc-workshop` folder in Explorer and choose **Open in Integrated Terminal**. Do not run the clone command until the terminal is in that parent folder.
+4. If `ccc-data-team-lab` already exists, skip the clone command. Otherwise, run this command **once** and wait for it to finish successfully:
 
 ```bash
 git clone https://github.com/ccc-workshop/ccc-data-team-lab.git
+```
+
+Then enter the repository in the **same terminal**:
+
+```bash
 cd ccc-data-team-lab
+pwd
 git status
 ```
 
@@ -58,19 +66,17 @@ If your network uses a proxy, your instructor will give you the value for:
 git config --global http.proxy http://PROXY_SERVER:PORT
 ```
 
-## 5. Open the repo in VS Code
+## 5. Keep the workspace open and find your files
 
-```bash
-code -r .
-```
+In VS Code Explorer, expand `ccc-data-team-lab` to see the repository files. **Do not reopen VS Code or change its open folder.** Your window stays on `ccc-workshop`, while your terminal is inside `ccc-data-team-lab`.
 
-This reopens the current repository in the VS Code window. If the command is unavailable, choose **File > Open Folder** and select `ccc-data-team-lab` inside your `ccc-workshop` folder.
+`pwd` should end in `/ccc-workshop/ccc-data-team-lab`, and `git status` should identify the branch. A message saying "not a git repository" usually means the terminal is still in the parent folder; check `pwd` rather than running `git init`.
 
-Open a **new Git Bash terminal** in that window. Run `pwd` and `git status`; the location should end in `/ccc-workshop/ccc-data-team-lab`. For Labs 0-3, open this repository folder, not the parent `ccc-workshop` folder.
+See the [workspace and command guide](../README.md#your-workshop-folders) for navigation, placeholders, and exiting Git's scrolling viewer with `q`.
 
 ## Done when
 
 - [ ] `git config --global --list` shows your name and email
 - [ ] `git clone` worked and `git status` says *On branch main*
-- [ ] The repo is open in VS Code with a Git Bash terminal
+- [ ] VS Code stays open to `ccc-workshop`, with `ccc-data-team-lab` expanded in Explorer
 - [ ] `pwd` ends in `/ccc-workshop/ccc-data-team-lab`, wherever you chose to put the parent folder

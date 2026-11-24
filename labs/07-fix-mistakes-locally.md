@@ -8,21 +8,25 @@
 
 ## 0. Make a scratch repo
 
-**Starting folder:** open `my-lab` inside your `ccc-workshop` folder in VS Code, then open a **new Git Bash terminal**. Run `pwd` and `git status` to confirm you are at `ccc-workshop/my-lab`.
+**Starting terminal folder:** the parent `ccc-workshop`. Keep that folder open in VS Code. Run `pwd` in your existing Git Bash terminal. If at the root of `my-lab`, run `cd ..` once to move to the parent. If elsewhere, right-click the parent `ccc-workshop` folder in Explorer > **Open in Integrated Terminal**. Confirm `pwd` ends in `/ccc-workshop` before continuing.
 
-The commands below move up one level and create `mistakes-lab` **beside** `my-lab`, not inside it. If `mistakes-lab` already exists, stop and ask the instructor before reusing it; do not delete it or continue the setup in an old repository.
+Create `mistakes-lab` **beside** `my-lab`, not inside it. If `mistakes-lab` already exists, stop and ask the instructor before reusing it; do not delete it or continue the setup in an old repository.
 
 ```bash
-cd ..
 mkdir mistakes-lab && cd mistakes-lab
+pwd
+```
+
+`mkdir` creates the directory; `&&` runs `cd` only if creation succeeded. If creation fails, **stop here**. Before running `git init`, confirm `pwd` ends in `/ccc-workshop/mistakes-lab`, not just `/ccc-workshop`. `git init` creates a repository in the terminal's current folder.
+
+```bash
 git init
 echo "-- Purpose: Licenses by status." > by_status.sql
 git add by_status.sql
 git commit -m "Add by status qeury"
-code -r .
 ```
 
-VS Code now opens the scratch repository. Alternatively, use **File > Open Folder** and select `mistakes-lab` inside `ccc-workshop`. Open a **new Git Bash terminal** and run `pwd` and `git status`; the location should end in `/ccc-workshop/mistakes-lab`. All remaining commands in this lab run here. This local-only repository needs no GitHub remote.
+Keep using this terminal; **do not reopen VS Code or change the window's folder**. Expand **mistakes-lab** in Explorer to inspect its files. All remaining commands in this lab run in `ccc-workshop/mistakes-lab`. This local-only repository needs no GitHub remote.
 
 ## 1. Typo in the last commit message - amend
 
