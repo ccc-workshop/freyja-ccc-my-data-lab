@@ -15,6 +15,7 @@ ccc-workshop/
 `-- mistakes-lab/        Local scratch repository; created in Lab 7
 ```
 
+Today is Nov 30th
 Only the first repository exists after Lab 0. Create the others when their labs
 tell you to. No instructor rehearsal folders are needed.
 
