@@ -1,4 +1,4 @@
-
+-- Purpose: Active licenses by type and county.
 SELECT
     license_type,
     county,
