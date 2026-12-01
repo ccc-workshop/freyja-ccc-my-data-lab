@@ -8,5 +8,4 @@ SELECT
     issued_date,
     expires_date
 FROM stg.licenses
-WHERE UPPER(TRIM(status)) = 'ACTIVE'
-   OR UPPER(TRIM(status)) = 'PENDING';
+WHERE UPPER(TRIM(status)) = 'ACTIVE';
