@@ -1,3 +1,4 @@
+-- Purpose: Counties with the most active licenses.
 SELECT
     county,
     COUNT(*) AS active_count
