@@ -9,3 +9,4 @@
 | status | VARCHAR(20) | Current license status; trimmed and uppercased before reporting |
 | issued_date | DATE | Date the license was issued |
 | expires_date | DATE | Date the license expires |
+| loaded_at | DATETIME2 | When the row was loaded by the nightly job |

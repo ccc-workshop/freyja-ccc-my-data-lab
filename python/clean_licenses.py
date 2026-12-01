@@ -4,7 +4,7 @@ from datetime import date
 
 
 def normalize_status(raw: str) -> str:
-    """Return the status in a single consistent form, e.g. ' active ' -> 'ACTIVE'."""
+    """Return the status trimmed and uppercased, e.g. ' active ' -> 'ACTIVE'."""
     return (raw or "").strip().upper()
 
 
@@ -27,4 +27,4 @@ def load_licenses(path: str) -> list:
 if __name__ == "__main__":
     rows = load_licenses("data/sample/licenses_sample.csv")
     active = [r for r in rows if is_active(r)]
-    print(f"{len(active)} of {len(rows)} licenses are active")
+    print(f"{len(active)} of {len(rows)} sample licenses are active")
