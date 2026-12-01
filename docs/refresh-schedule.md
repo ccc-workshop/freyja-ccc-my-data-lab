@@ -1,5 +1,5 @@
 # Refresh schedule
 
-Nightly refresh time: 04:00 ET
+Nightly refresh time: 05:00 ET
 
 Owner: Data team
